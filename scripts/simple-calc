@@ -23,7 +23,16 @@ case $OP in
     
     # TODO: Add missing cases for multiplication (\*) and division (/).
     # Follow the same syntax as addition (+) and subtraction (-) above!
-    
+    \*)
+        echo "$NUM1 * $NUM2 = $((NUM1 * NUM2))"
+        ;;
+    /)
+        if [ "$NUM2" -eq 0 ]; then
+         echo "Division by zero is invalid."
+         exit 1
+        fi
+        echo "$NUM1 / $NUM2 = $((NUM1 / NUM2))"
+        ;;
     *)
         echo "Unknown operator: $OP"
         echo "Supported operators: +, -, *, /"
