@@ -19,4 +19,10 @@ echo "---"
 # If the ping command succeeds (i.e. exit code 0), print "$domain is UP".
 # Otherwise print "$domain is DOWN! ⚠️".
 # Ensure you close the loop at the bottom by redirecting the file into it: `< "$FILE"`.
-
+while read -r domain; do
+    if ping -c 1 "$domain" &> /dev/null; then
+        echo "$domain is UP"
+    else
+        echo "$domain is DOWN! ⚠️"
+    fi
+done < "$FILE"
