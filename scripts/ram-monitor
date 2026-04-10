@@ -19,5 +19,5 @@ usage_percent=$(( used_ram * 100 / total_ram ))
 echo "Current RAM Usage: ${usage_percent}%"
 
 if [[ $usage_percent -gt 80 ]]; then
-    echo "🚨 WARNING: RAM usage is over 80%! 🚨"
+    echo "WARNING: RAM usage is over 80%!"
 fi
