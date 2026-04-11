@@ -12,6 +12,13 @@ API_URL="https://api.binance.com/api/v3/ticker/price?symbol=${SYMBOL}"
 
 echo "Fetching price for $COIN..."
 
+RESPONSE=$(curl -s "$API_URL")
+
+RAW_PRICE=$(echo "$RESPONSE" | grep -o '"price":"[^"]*"' | cut -d'"' -f4)
+
+FORMATTED_PRICE=$(printf "%.2f" "$RAW_PRICE")
+echo "Current price of $COIN is: \$$FORMATTED_PRICE"
+
 # TODO: Use `curl -s` to fetch the JSON from $API_URL.
 # The JSON looks similar to: {"symbol":"BTCUSDT","price":"63000.00000000"}
 # Use `grep`, `sed`, `awk`, or `jq` (if installed) to extract just the exact price number.
