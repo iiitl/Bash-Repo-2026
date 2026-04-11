@@ -7,7 +7,7 @@
 
 COIN="${1:-BTC}"
 # Ensure coin string is completely UPPERCASE using bash built-ins param expansion:
-SYMBOL="${COIN^^}USDT"
+SYMBOL="$(echo "$COIN" | tr '[:lower:]' '[:upper:]')USDT"
 API_URL="https://api.binance.com/api/v3/ticker/price?symbol=${SYMBOL}"
 
 echo "Fetching price for $COIN..."
@@ -16,4 +16,6 @@ echo "Fetching price for $COIN..."
 # The JSON looks similar to: {"symbol":"BTCUSDT","price":"63000.00000000"}
 # Use `grep`, `sed`, `awk`, or `jq` (if installed) to extract just the exact price number.
 # Print the output in this format: "Current price of $COIN is: $X.XX"
+PRICE=$(curl -s "$API_URL" | grep -o '"price":"[^"]*"' | sed 's/"price":"//;s/"//')
 
+printf "Current price of %s is: %.2f\n" "$COIN" "$PRICE"
