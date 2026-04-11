@@ -9,14 +9,20 @@ THRESHOLD=90
 # Example starting point: 
 # USAGE=$(df -h / | awk 'NR==2 {print $5}')
 # Next, remove the '%' sign using `tr -d '%'` so you have a plain integer.
-USAGE=""
+USAGE=$(df -h / | awk 'NR==2 {print $5}' | tr -d 'G')
 
 if [ -z "$USAGE" ]; then
     echo "Could not fetch disk usage, please implement the TODO!"
     exit 1
 fi
 
-echo "Current root disk usage is at $USAGE%"
+
+echo "Current root disk usage is at $USAGE"
+if [ "$USAGE" -ge "$THRESHOLD" ]; then
+    echo "WARNING: Disk space low!"
+else
+    echo "All good: Plenty of space."
+fi
 
 # TODO: Check if $USAGE is greater than or equal to $THRESHOLD.
 # If it is, echo a "WARNING: Disk space low!" message.
