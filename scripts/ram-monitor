@@ -6,6 +6,8 @@
 available_ram=$(free -m | awk '/^Mem:/{print $7}')
 
 echo "Available RAM: $available_ram MB"
+echo "Available RAm: $((available_ram/1024)) GB"
+
 
 # TODO: Convert the $available_ram output to Gigabytes (divide by 1024) and print it.
 # Extra Credit TODO: Calculate the percentage of used RAM, and print a warning if usage is over 80%.
