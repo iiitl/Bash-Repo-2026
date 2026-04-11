@@ -6,11 +6,14 @@
 # Use the first argument as text, or a default message if none is provided.
 TEXT="${1:-Welcome to FOSS Weekend}"
 
+LENGTH=${#TEXT}
+
 # TODO: Calculate the length of the string $TEXT using the syntax ${#TEXT}.
 # Then, write a loop or a clever command (like `printf` and `tr`) 
 # to create a border string composed of dashes ('-') that matches the exact length of the text.
 
-BORDER=""
+BORDER=$(printf "%${LENGTH}s" | tr ' ' '-')
+
 
 echo "$BORDER"
 echo "$TEXT"
