@@ -11,6 +11,9 @@ SYMBOL="${COIN^^}USDT"
 API_URL="https://api.binance.com/api/v3/ticker/price?symbol=${SYMBOL}"
 
 echo "Fetching price for $COIN..."
+RESPONSE=$(curl -s "$API_URL")
+PRICE=$(printf '%s' "$RESPONSE" | sed -n 's/.*"price":"\([^"]*\)".*/\1/p')
+printf 'Current price of %s is: %s\n' "$COIN" "$PRICE"
 
 # TODO: Use `curl -s` to fetch the JSON from $API_URL.
 # The JSON looks similar to: {"symbol":"BTCUSDT","price":"63000.00000000"}
