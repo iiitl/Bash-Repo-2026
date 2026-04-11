@@ -14,6 +14,15 @@ fi
 echo "Pinging domains in $FILE..."
 echo "---"
 
+while read -r domain; do
+    [ -z "$domain" ] && continue
+    
+    if ping -c 1 "$domain" &> /dev/null; then
+        echo "$domain is UP"
+    else
+        echo "$domain is DOWN! ⚠️"
+    fi
+done < "$FILE"
 # TODO: Write a `while read -r domain; do` loop.
 # Inside the loop, run `ping -c 1 "$domain"`.
 # If the ping command succeeds (i.e. exit code 0), print "$domain is UP".
