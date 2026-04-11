@@ -20,7 +20,7 @@ echo "Current root disk usage is at $USAGE%"
 
 
 
-if [ "$USAGE" -ge "THRESHOLD" ]; then
+if [ "$USAGE" -ge "$THRESHOLD" ]; then
     echo "WARNING: Disk space low!"
 else
 echo "All good: Plenty of space."
