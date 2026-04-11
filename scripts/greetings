@@ -6,6 +6,7 @@
 declare -A quotes=(
     ['torvalds']="Talk is cheap. Show me the code."
     ['octocat']="Building the future of software together."
+    ['nishantjadaun26']="FOSS WEEKEND is a really good way of teaching open-source contributions."
     # TODO: Add your GitHub handle as the key and your favorite quote as the value!
     # Follow the format above carefully: ['your_handle']="Your quote here."
 )
