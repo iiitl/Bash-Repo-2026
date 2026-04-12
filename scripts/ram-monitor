@@ -4,9 +4,25 @@
 
 # Parse available RAM in Megabytes from the `free -m` command
 available_ram=$(free -m | awk '/^Mem:/{print $7}')
+total_ram=$(free -m | awk '/^Mem:/{print $2}')
+used_ram=$(free -m | awk '/^Mem:/{print $3}')
 
 echo "Available RAM: $available_ram MB"
 
+available_gb=$(echo "scale=2; $available_ram / 1024" | bc)
+echo "Available RAM: ${available_gb} GB"
+
+used_percent=$(echo "($used_ram * 100) / $total_ram" | bc)
+
+echo "RAM Usage: ${used_percent}%"
+
+THRESHOLD=80
+
+if [ "$used_percent" -gt "$THRESHOLD" ]; then
+    echo "WARNING: Disk space low!"
+else
+    echo "All good: Plenty of space."
+fi
 # TODO: Convert the $available_ram output to Gigabytes (divide by 1024) and print it.
 # Extra Credit TODO: Calculate the percentage of used RAM, and print a warning if usage is over 80%.
 

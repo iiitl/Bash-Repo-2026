@@ -11,6 +11,13 @@ if [ ! -d "$DIR" ]; then
     exit 1
 fi
 
+cd "$DIR" || exit
+
+mkdir -p Images
+mv *.jpg *.png Images/ 2>/dev/null
+
+mkdir -p Documents
+mv *.txt *.pdf Documents/ 2>/dev/null
 # TODO: Add logic to create an 'Images' folder inside $DIR and move all .jpg and .png files to it.
 # Then, create a 'Documents' folder and move all .txt and .pdf files.
 # Hint: use `mkdir -p` and `mv`.
