@@ -17,11 +17,6 @@ echo "Fetching price for $COIN..."
 # Use `grep`, `sed`, `awk`, or `jq` (if installed) to extract just the exact price number.
 # Print the output in this format: "Current price of $COIN is: $X.XX"
 
-PRICE=$(curl -s "$API_URL" | jq -r '.price' 2>/dev/null)
-if [ -z "$PRICE" ] || [ "$PRICE" == "null" ]; then
-    echo "Error: Could not fetch price. Please check if '$COIN' is a valid symbol."
-    exit 1
-fi
-PRINT_PRICE=$(printf "%.2f" "$PRICE")
-echo "Current price of ${COIN^^} is: $${PRINT_PRICE}"
-
+RESPONSE=$(curl -s "$API_URL")
+PRICE=$(echo "$RESPONSE" | jq -r '.price')
+echo "Current price of $COIN is: \$$PRICE"
