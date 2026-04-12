@@ -17,3 +17,9 @@ echo "Fetching price for $COIN..."
 # Use `grep`, `sed`, `awk`, or `jq` (if installed) to extract just the exact price number.
 # Print the output in this format: "Current price of $COIN is: $X.XX"
 
+RESPONSE=$(curl -s "$API_URL")
+
+PRICE=$(echo "$RESPONSE" | jq -r '.price')
+
+FORMATTED_PRICE=$(printf "%.2f" "$PRICE")
+echo "Current price of $COIN is: $FORMATTED_PRICE"
