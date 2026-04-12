@@ -13,3 +13,5 @@ uname -o
 
 echo ""
 echo "--- End of Info ---"
+echo $(whoami)
+echo $(hostname)
