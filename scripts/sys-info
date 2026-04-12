@@ -7,6 +7,11 @@ echo "--- System Information ---"
 echo -n "Operating System: "
 uname -o
 
+echo -n "Current User: "
+whoami
+
+echo -n "Hostname: "
+hostname
 # TODO: Add two more commands after this comment:
 # 1. Print out the current username. You can use the `whoami` command.
 # 2. Print out the current hostname of the machine. You can use the `hostname` or `uname -n` command.
